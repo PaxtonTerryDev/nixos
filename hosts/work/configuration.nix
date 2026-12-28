@@ -1,7 +1,7 @@
 {
   imports = [
     ./hardware-configuration.nix
-    ../common.nix
+    ../common
   ];
   networking.hostName = "work";
 }

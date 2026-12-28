@@ -45,7 +45,7 @@ in
         (i: lib.nameValuePair "activate task manager entry ${toString (i + 1)}" [ ])
         9)
         # Super+Enter: focus the first pinned taskbar app, or launch it if
-        # it isn't running. Pin Ghostty as the FIRST taskbar entry for this
+        # it isn't running. Pin Zellij as the FIRST taskbar entry for this
         # to act as "focus or open terminal".
         // { "activate task manager entry 1" = "Meta+Return"; };
     };
@@ -54,16 +54,40 @@ in
     hotkeys.commands = {
       # Super+Shift+Enter: always open a new terminal window.
       launch-terminal = {
-        name = "Launch Ghostty";
+        name = "Launch Zellij";
         key = "Meta+Shift+Return";
-        command = "ghostty";
+        command = "zellij terminal";
       };
     };
 
     # Default terminal for Dolphin's "Open Terminal Here", KRunner, etc.
+    # `zellij terminal` is zellij's own standalone terminal emulator
+    # (distinct from `zellij` alone, which attaches/multiplexes inside
+    # whatever terminal it's run from).
     configFile.kdeglobals.General = {
-      TerminalApplication = "ghostty";
-      TerminalService = "com.mitchellh.ghostty.desktop";
+      TerminalApplication = "zellij terminal";
+      TerminalService = "dev.zellij.Zellij.desktop";
     };
+
+    # Maximize the Zellij terminal on open instead of relying on its own
+    # fullscreen mode, which would draw over the panel. Maximizing respects
+    # the panel's reserved screen space instead of covering it.
+    window-rules = [{
+      description = "Maximize Zellij terminal on open";
+      match.window-class = {
+        value = "dev.zellij.Zellij";
+        type = "exact";
+      };
+      apply = {
+        maximizehoriz = {
+          value = true;
+          apply = "initially";
+        };
+        maximizevert = {
+          value = true;
+          apply = "initially";
+        };
+      };
+    }];
   };
 }

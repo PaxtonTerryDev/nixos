@@ -22,6 +22,8 @@
     ripgrep
     fzf
     claude-code
+    nixd              # Nix LSP, used by the nvim config
+    nixfmt-rfc-style  # Nix formatter (provides the `nixfmt` command), used by the nvim config
   ];
 
   home.sessionVariables = {
@@ -109,16 +111,6 @@
         renamed = "";
         deleted = "";
       };
-    };
-  };
-
-  # Generates ~/.config/ghostty/config. Add options under `settings`,
-  # e.g. font-size = 12; theme = "catppuccin-mocha";
-  # Its systemd integration makes new windows open instantly.
-  programs.ghostty = {
-    enable = true;
-    settings = {
-      fullscreen = true;  # new windows open fullscreen (not tabs/splits)
     };
   };
 
