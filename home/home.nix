@@ -78,7 +78,7 @@
     settings = {
       add_newline = true;
       command_timeout = 200;
-      format = "[$directory$git_branch$git_status]($style)$character";
+      format = "[$directory$git_branch$git_status]($style) $character";
 
       character = {
         success_symbol = "[❯](bold cyan)";
