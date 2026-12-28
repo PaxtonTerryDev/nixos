@@ -22,32 +22,27 @@
   };
 
   # Outputs: what this flake builds. Each input above arrives as an argument.
-  outputs = { self, nixpkgs, home-manager, plasma-manager, ... }: {
-    # One entry per machine. The name matches your hostname, so
-    # `nixos-rebuild --flake ~/.config/nixos` picks this one automatically.
-    nixosConfigurations.nixos-btw = nixpkgs.lib.nixosSystem {
-      system = "x86_64-linux";
-      modules = [
-        ./hosts/nixos-btw/configuration.nix
-
-        # Run Home Manager as part of nixos-rebuild.
-        home-manager.nixosModules.home-manager
-        {
-          # Use the system's nixpkgs (and its allowUnfree setting).
-          home-manager.useGlobalPkgs = true;
-          # Install user packages into the user's profile via NixOS.
-          home-manager.useUserPackages = true;
-          # If a file Home Manager wants to manage already exists,
-          # rename it to <name>.hm-backup instead of failing.
-          home-manager.backupFileExtension = "hm-backup";
-          # Extra modules available to every Home Manager user.
-          home-manager.sharedModules = [
-            plasma-manager.homeModules.plasma-manager
-          ];
-
-          home-manager.users.paxton = import ./home/home.nix;
-        }
-      ];
+  outputs = { self, nixpkgs, home-manager, plasma-manager, ... }:
+    let mkhost = name: nixpkgs.lib.nixosSystem {
+        system = "x86_64-linux";
+        modules = [
+            ./hosts/${name}/configuration.nix
+            home-manager.nixosModules.home-manager
+            {
+                home-manager.useGlobalPkgs = true;
+                home-manager.useUserPackages = true;
+                home-manager.backupFileExtension = "hm-backup";
+                home-manager.sharedModules = [
+                    plasma-manager.homeModules.plasma-manager
+                ];
+                home-manager.users.paxton = import ./home/home.nix;
+            }
+        ];
     };
-  };
+    in {
+        nixosConfigurations = {
+            nixos-btw = mkHost "nixos-btw";
+            work = mkHost "work";
+        };
+    };
 }
