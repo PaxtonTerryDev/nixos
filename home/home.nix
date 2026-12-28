@@ -37,6 +37,10 @@
     enable = true;
     shellAliases = {
       lz = "lazygit";
+      # $(hostname) is a literal shell command substitution (Nix only
+      # interpolates ${...}), so it's re-evaluated per-run and always
+      # matches whichever host's networking.hostName this is.
+      rebuild = "sudo nixos-rebuild switch --flake /home/paxton/.config/nixos#$(hostname)";
     };
   };
 
@@ -67,8 +71,12 @@
     enable = true;
   };
 
+  # Have zoxide take over `cd` itself (Omarchy does the same), so every
+  # directory change updates its frecency database and `cd <partial-name>`
+  # jumps straight to a commonly visited match.
   programs.zoxide = {
     enable = true;
+    options = [ "--cmd" "cd" ];
   };
 
   # Generates ~/.config/starship.toml and hooks it into bash.
