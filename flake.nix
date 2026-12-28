@@ -23,7 +23,7 @@
 
   # Outputs: what this flake builds. Each input above arrives as an argument.
   outputs = { self, nixpkgs, home-manager, plasma-manager, ... }:
-    let mkhost = name: nixpkgs.lib.nixosSystem {
+    let mkHost = name: nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
         modules = [
             ./hosts/${name}/configuration.nix

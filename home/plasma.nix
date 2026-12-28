@@ -43,14 +43,19 @@ in
       # default. Unbind those so they don't fight the desktop shortcuts.
       plasmashell = lib.listToAttrs (lib.genList
         (i: lib.nameValuePair "activate task manager entry ${toString (i + 1)}" [ ])
-        9);
+        9)
+        # Super+Enter: focus the first pinned taskbar app, or launch it if
+        # it isn't running. Pin Ghostty as the FIRST taskbar entry for this
+        # to act as "focus or open terminal".
+        // { "activate task manager entry 1" = "Meta+Return"; };
     };
 
     # Custom command shortcuts.
     hotkeys.commands = {
+      # Super+Shift+Enter: always open a new terminal window.
       launch-terminal = {
         name = "Launch Ghostty";
-        key = "Meta+Return";
+        key = "Meta+Shift+Return";
         command = "ghostty";
       };
     };
