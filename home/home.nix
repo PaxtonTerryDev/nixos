@@ -40,6 +40,7 @@
     enable = true;
     shellAliases = {
       lz = "lazygit";
+      ld = "lazydocker";
       n = "nvim .";
       # $(hostname) is a literal shell command substitution (Nix only
       # interpolates ${...}), so it's re-evaluated per-run and always
