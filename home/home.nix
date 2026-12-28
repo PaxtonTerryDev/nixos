@@ -22,6 +22,7 @@
     ripgrep
     fzf
     claude-code
+    kubectl     # cluster connection (kubeconfig) is managed locally, not by nix
     nixd              # Nix LSP, used by the nvim config
     nixfmt-rfc-style  # Nix formatter (provides the `nixfmt` command), used by the nvim config
   ];

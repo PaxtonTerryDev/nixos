@@ -15,5 +15,6 @@
     ./users.nix
     ./oscfg.nix
     ./syspkgs.nix
+    ./tailscale.nix
   ];
 }
