@@ -141,15 +141,7 @@
     isNormalUser = true;
     description = "Paxton";
     extraGroups = [ "networkmanager" "wheel" ];
-    packages = with pkgs; [ 
-      neovim 
-      claude-code 
-      ripgrep 
-      fzf 
-      zellij
-      lazygit
-      gh
-    ];
+    # User packages and dotfiles live in home/home.nix (Home Manager).
   };
 } 
 
