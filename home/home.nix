@@ -22,9 +22,10 @@
     ripgrep
     fzf
     claude-code
-    kubectl     # cluster connection (kubeconfig) is managed locally, not by nix
-    nixd              # Nix LSP, used by the nvim config
-    nixfmt-rfc-style  # Nix formatter (provides the `nixfmt` command), used by the nvim config
+    kubectl     
+    nixd              
+    nixfmt-rfc-style  
+    mise
   ];
 
   home.sessionVariables = {
@@ -37,6 +38,7 @@
     enable = true;
     shellAliases = {
       lz = "lazygit";
+      n = "nvim .";
       # $(hostname) is a literal shell command substitution (Nix only
       # interpolates ${...}), so it's re-evaluated per-run and always
       # matches whichever host's networking.hostName this is.
@@ -50,7 +52,7 @@
     settings = {
       user.name = "Paxton Terry";
       user.email = "117777648+PaxtonTerryDev@users.noreply.github.com";
-      init.defaultBranch = "main";
+      init.defaultBranch = "master";
       push.autoSetupRemote = true;
     };
   };
