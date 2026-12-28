@@ -24,8 +24,10 @@
     claude-code
     kubectl     
     nixd              
-    nixfmt-rfc-style  
+    nixfmt
     mise
+    docker
+    lazydocker
   ];
 
   home.sessionVariables = {
@@ -73,6 +75,13 @@
     enable = true;
   };
 
+  # Auto-loads each project's `flake.nix` devShell on `cd` (see ../templates),
+  # so LSP servers and pinned toolchains are on PATH before nvim even starts.
+  programs.direnv = {
+    enable = true;
+    nix-direnv.enable = true;
+  };
+
   # Have zoxide take over `cd` itself (Omarchy does the same), so every
   # directory change updates its frecency database and `cd <partial-name>`
   # jumps straight to a commonly visited match.
@@ -88,11 +97,11 @@
     settings = {
       add_newline = true;
       command_timeout = 200;
-      format = "[$directory$git_branch$git_status]($style) $character";
+      format = "[$directory\${custom.git_branch}]($style) $character";
 
       character = {
         success_symbol = "[❯](bold cyan)";
-        error_symbol = "[✗](bold cyan)";
+        error_symbol = "[❯](bold cyan)";
       };
 
       directory = {
@@ -102,25 +111,38 @@
         repo_root_format = "[$repo_root]($repo_root_style)[$path]($style)[$read_only]($read_only_style) ";
       };
 
-      git_branch = {
-        format = "[$branch]($style) ";
-        style = "italic cyan";
-      };
+      # Disabled in favor of the custom module below, which colors the
+      # branch name by repo status instead of a single static style.
+      git_branch.disabled = true;
 
-      git_status = {
-        format = "[$all_status]($style)";
-        style = "cyan";
-        ahead = "⇡\${count} ";
-        behind = "⇣\${count} ";
-        diverged = "⇕⇡\${ahead_count}⇣\${behind_count} ";
-        conflicted = " ";  # Nerd Font: conflict
-        up_to_date = " ";  # Nerd Font: check
-        modified = " ";    # Nerd Font: filled dot
-        untracked = "? ";
-        stashed = "";
-        staged = "";
-        renamed = "";
-        deleted = "";
+      # Colors the branch name itself: red on conflicts, yellow when the
+      # working tree is dirty, cyan when clean but ahead/behind upstream,
+      # green when clean and in sync.
+      custom.git_branch = {
+        command = ''
+          branch="$(git rev-parse --abbrev-ref HEAD 2>/dev/null)"
+          if [ -z "$branch" ]; then
+            exit 1
+          fi
+          status="$(git status --porcelain 2>/dev/null)"
+          if printf '%s' "$status" | grep -qE '^(UU|AA|DD|AU|UA|DU|UD)'; then
+            color=31
+          elif [ -n "$status" ]; then
+            color=33
+          else
+            ahead="$(git rev-list --count 'HEAD@{u}..HEAD' 2>/dev/null)"
+            behind="$(git rev-list --count 'HEAD..HEAD@{u}' 2>/dev/null)"
+            if [ "''${ahead:-0}" != "0" ] || [ "''${behind:-0}" != "0" ]; then
+              color=36
+            else
+              color=32
+            fi
+          fi
+          printf "\033[1;%sm%s\033[0m" "$color" "$branch"
+        '';
+        when = "git rev-parse --is-inside-work-tree";
+        format = "[$output]($style)";
+        style = "";
       };
     };
   };

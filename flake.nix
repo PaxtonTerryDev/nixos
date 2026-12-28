@@ -44,5 +44,17 @@
             nixos-btw = mkHost "nixos-btw";
             work = mkHost "work";
         };
+
+        # Per-project dev shell starters: `nix flake init -t /home/paxton/.config/nixos#<name>`
+        templates = {
+            rust = {
+                path = ./templates/rust;
+                description = "Rust dev shell pinned via rust-toolchain.toml, with matching rust-analyzer";
+            };
+            typescript = {
+                path = ./templates/typescript;
+                description = "TypeScript/Node dev shell with typescript-language-server";
+            };
+        };
     };
 }
