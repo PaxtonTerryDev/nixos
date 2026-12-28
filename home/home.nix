@@ -9,6 +9,12 @@
   # Like system.stateVersion: the release you started on. Don't change it.
   home.stateVersion = "26.11";
 
+  # Other modules that make up this home configuration.
+  imports = [
+    ./plasma.nix
+    ./voxtype.nix
+  ];
+
   # Plain packages: installed, but their configs are left alone.
   home.packages = with pkgs; [
     neovim      # config lives in its own repo at ~/.config/nvim
@@ -61,6 +67,15 @@
   programs.zoxide = {
     enable = true;
   };
+
+  # Generates ~/.config/ghostty/config. Add options under `settings`,
+  # e.g. font-size = 12; theme = "catppuccin-mocha";
+  # Its systemd integration makes new windows open instantly.
+  programs.ghostty = {
+    enable = true;
+    settings = { };
+  };
+
   # Lets Home Manager manage itself.
   programs.home-manager.enable = true;
 }

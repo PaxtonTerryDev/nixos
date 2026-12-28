@@ -12,10 +12,17 @@
       # Use our nixpkgs instead of downloading a second copy.
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    # Home Manager module for KDE Plasma settings (shortcuts, desktops, ...).
+    plasma-manager = {
+      url = "github:nix-community/plasma-manager";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.home-manager.follows = "home-manager";
+    };
   };
 
   # Outputs: what this flake builds. Each input above arrives as an argument.
-  outputs = { self, nixpkgs, home-manager, ... }: {
+  outputs = { self, nixpkgs, home-manager, plasma-manager, ... }: {
     # One entry per machine. The name matches your hostname, so
     # `nixos-rebuild --flake ~/.config/nixos` picks this one automatically.
     nixosConfigurations.nixos-btw = nixpkgs.lib.nixosSystem {
@@ -33,6 +40,10 @@
           # If a file Home Manager wants to manage already exists,
           # rename it to <name>.hm-backup instead of failing.
           home-manager.backupFileExtension = "hm-backup";
+          # Extra modules available to every Home Manager user.
+          home-manager.sharedModules = [
+            plasma-manager.homeModules.plasma-manager
+          ];
 
           home-manager.users.paxton = import ./home/home.nix;
         }

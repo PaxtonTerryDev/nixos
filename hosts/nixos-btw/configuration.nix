@@ -78,7 +78,6 @@
     git 
     vim
     wget
-    alacritty          # terminal
     fuzzel             # app launcher
     waybar             # top bar
     mako               # notifications
@@ -140,9 +139,14 @@
   users.users."paxton" = {
     isNormalUser = true;
     description = "Paxton";
-    extraGroups = [ "networkmanager" "wheel" ];
+    # input: read keyboard events (voxtype's push-to-talk hotkey)
+    # uinput: create a virtual keyboard (voxtype typing the text)
+    extraGroups = [ "networkmanager" "wheel" "input" "uinput" ];
     # User packages and dotfiles live in home/home.nix (Home Manager).
   };
+
+  # Creates /dev/uinput with access for the uinput group.
+  hardware.uinput.enable = true;
 } 
 
 
