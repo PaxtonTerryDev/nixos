@@ -20,6 +20,15 @@
             pkgs.typescript-language-server
             # Used directly by this repo's scripts (e.g. `npm run breaking`).
             pkgs.buf
+            # `protoc`, for tonic-build/prost-build in contracts/*/build.rs.
+            pkgs.protobuf
+
+            # Rust toolchain for the services/ rewrite (crates/, contracts/*/build.rs, services/*-rs).
+            pkgs.cargo
+            pkgs.rustc
+            pkgs.clippy
+            pkgs.rustfmt
+            pkgs.rust-analyzer
           ];
         };
       });
