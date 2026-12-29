@@ -16,5 +16,6 @@
     ./oscfg.nix
     ./syspkgs.nix
     ./tailscale.nix
+    ./virtualisation.nix
   ];
 }

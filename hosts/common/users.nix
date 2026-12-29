@@ -7,7 +7,7 @@
     description = "Paxton";
     # input: read keyboard events (voxtype's push-to-talk hotkey)
     # uinput: create a virtual keyboard (voxtype typing the text)
-    extraGroups = [ "networkmanager" "wheel" "input" "uinput" ];
+    extraGroups = [ "networkmanager" "wheel" "input" "uinput" "docker" ];
     # User packages and dotfiles live in home/home.nix (Home Manager).
 
     # SSH public keys allowed to log in as this user (password auth is
