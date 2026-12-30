@@ -15,6 +15,13 @@ let
     hash = "sha256-xhONbVjsyDIgl+D5h8MvG+i7ChhTKj+I9zTRu/nEHl0=";
   };
 
+  # Plain pkgs.voxtype builds whisper.cpp CPU-only, which is painfully slow
+  # for anything more than a sentence. This machine has an AMD GPU (Polaris,
+  # RX 480/580-class) and Mesa's RADV Vulkan driver is already enabled via
+  # hardware.graphics, so build with Vulkan support to offload inference to
+  # the GPU instead.
+  voxtype = pkgs.voxtype.override { vulkanSupport = true; };
+
   # Written to ~/.config/voxtype/config.toml. Anything not listed uses
   # voxtype's default. Run `voxtype config schema` to see every option.
   # The file is read-only, so `voxtype config set` won't work; edit here.
@@ -45,7 +52,7 @@ let
   };
 in
 {
-  home.packages = [ pkgs.voxtype ];
+  home.packages = [ voxtype ];
 
   xdg.configFile."voxtype/config.toml".source = config;
 
@@ -59,7 +66,7 @@ in
       X-Restart-Triggers = [ "${config}" ];
     };
     Service = {
-      ExecStart = "${pkgs.voxtype}/bin/voxtype daemon";
+      ExecStart = "${voxtype}/bin/voxtype daemon";
       Restart = "on-failure";
       RestartSec = 3;
     };
