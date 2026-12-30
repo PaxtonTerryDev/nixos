@@ -21,6 +21,16 @@ in
   programs.plasma = {
     enable = true;
 
+    # Mirrors the manually-set values already live on nixos-btw
+    # (~/.config/kscreenlockerrc, ~/.config/powerdevilrc): never auto-lock
+    # and never auto-suspend on AC. Shared across hosts, so this also fixes
+    # `work` going to sleep and dropping off the tailnet while unattended.
+    kscreenlocker = {
+      autoLock = false;
+      timeout = 0;
+    };
+    powerdevil.AC.autoSuspend.action = "nothing";
+
     # Workspaces: KDE calls them virtual desktops. Note that switching
     # changes every monitor at once (unlike per-monitor workspaces in
     # Hyprland/Omarchy).

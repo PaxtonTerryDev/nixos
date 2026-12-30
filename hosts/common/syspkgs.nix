@@ -6,6 +6,7 @@
   environment.systemPackages = with pkgs; [
     git
     vim
-    wget 
+    wget
+    kdePackages.krdc # RDP/VNC client, pairs with the krdpserver remote desktop server
   ];
 }
