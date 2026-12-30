@@ -34,6 +34,14 @@
     EDITOR = "nvim";
   };
 
+  # Global Claude Code rules, applied across every project on every host.
+  home.file.".claude/CLAUDE.md".text = ''
+    # Global rules
+
+    - Do not add comments to code unless it uses something in a non-standard way.
+    - Git commit messages: subject line only, no description/body.
+  '';
+
   # Home Manager writes ~/.bashrc and ~/.profile, which is what makes
   # sessionVariables (and any aliases added here) take effect.
   programs.bash = {
