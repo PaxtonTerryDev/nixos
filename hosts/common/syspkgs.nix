@@ -8,5 +8,6 @@
     vim
     wget
     kdePackages.krdc # RDP/VNC client, pairs with the krdpserver remote desktop server
+    postgresql
   ];
 }
