@@ -65,6 +65,7 @@
       user.email = "117777648+PaxtonTerryDev@users.noreply.github.com";
       init.defaultBranch = "master";
       push.autoSetupRemote = true;
+      push.followTags = true;
     };
   };
 
