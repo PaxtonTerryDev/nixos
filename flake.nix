@@ -43,6 +43,7 @@
         nixosConfigurations = {
             nixos-btw = mkHost "nixos-btw";
             work = mkHost "work";
+	    laptop = mkHost "laptop";
         };
 
         # Per-project dev shell starters: `nix flake init -t /home/paxton/.config/nixos#<name>`
