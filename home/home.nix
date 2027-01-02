@@ -28,6 +28,7 @@
     mise
     docker
     lazydocker
+    godot_4_8
   ];
 
   home.sessionVariables = {
